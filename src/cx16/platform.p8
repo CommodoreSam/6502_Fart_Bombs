@@ -94,6 +94,7 @@ platform {
     str[6] input_new = ["n","fire+rt","fire+rt","x","x","x"]
     str[6] input_help = ["c","c","c","c","c","c"]
     str[6] input_start = ["a","fire/a","fire/a","fire/a","fire/a","fire/a"]
+    str game_title = "  6502 fart b*mbs!  "
 
     sub cleanup() {
         ; Restore initial screen size
@@ -149,7 +150,7 @@ platform {
 
     sub seed() {
         ubyte temp1,temp2,temp3 = cx16.entropy_get()
-        math.rndseed(mkword(temp1,temp2),temp3 as uword)
+        math.rndseed_rom(mkword(temp1,temp2),temp3 as uword)
 
     }
 
@@ -251,9 +252,9 @@ platform {
 sub sound_init() {
         sound_on = true
         cx16.vpoke(1, $f9c2, %00111111)     ; volume max, no channels
-        psg.silent()
+        psg.off()
         cx16.enable_irq_handlers(true)
-        cx16.set_vsync_irq_handler(&psg.envelopes_irq)
+        cx16.set_vsync_irq_handler(&psg.update)
     }
 
     sub sound_toggle() {
@@ -264,60 +265,60 @@ sub sound_init() {
     }
 
     sub sound_mute() {
-        psg.silent()
+        psg.off()
     }
 
     sub sound_clear() {
         ; soft click/"tschk" sound
-        psg.freq(0, 15600)
+        psg.frequency(0, 15600)
         psg.voice(0, psg.LEFT | psg.RIGHT, 32, psg.NOISE, 0)
-        psg.envelope(0, 32, 200, 1, 100)
+        psg.envelope(0, 200, 1, 100)
         sys.wait(5)
         sound_mute()
     }
 
     sub sound_flag() {
-        psg.freq(2, 1500)
+        psg.frequency(2, 1500)
         psg.voice(2, psg.LEFT | psg.RIGHT, 32, psg.TRIANGLE, 0)
-        psg.envelope(2, 40, 100, 6, 10)
+        psg.envelope(2, 100, 6, 10)
         sys.wait(5)
         sound_mute()
     }
 
     sub sound_small_bomb() {
-        psg.freq(3, 1400)
+        psg.frequency(3, 1400)
         psg.voice(3, psg.LEFT | psg.RIGHT, 63, psg.NOISE, 0)
-        psg.envelope(3, 63, 100, 8, 10)
+        psg.envelope(3, 100, 8, 10)
         sys.wait(math.randrange(4))
     }
 
     sub sound_large_bomb() {
         ; big explosion
-        psg.freq(4, 2500)
+        psg.frequency(4, 2500)
         psg.voice(4, psg.LEFT | psg.RIGHT, 63, psg.NOISE, 0)
-        psg.envelope(4, 63, 100, 20, 10)
+        psg.envelope(4, 100, 20, 10)
         sys.wait(70)
     }
 
     sub sound_won() {
-        psg.silent()
+        psg.off()
         psg.voice(0, psg.LEFT, 63, psg.TRIANGLE, 0)
         psg.voice(1, psg.RIGHT, 63, psg.TRIANGLE, 0)
         cx16.enable_irq_handlers(true)
-        cx16.set_vsync_irq_handler(&psg.envelopes_irq)
+        cx16.set_vsync_irq_handler(&psg.update)
 
         uword note
         for note in notes {
             ubyte note0 = lsb(note)
             ubyte note1 = msb(note)
-            psg.freq(0, vera_freqs[note0])
-            psg.freq(1, vera_freqs[note1])
-            psg.envelope(0, 63, 255, 0, 6)
-            psg.envelope(1, 63, 255, 0, 6)
+            psg.frequency(0, vera_freqs[note0])
+            psg.frequency(1, vera_freqs[note1])
+            psg.envelope(0, 255, 0, 6)
+            psg.envelope(1, 255, 0, 6)
             sys.wait(10)
         }
 
-        psg.silent()
+        psg.off()
         cx16.disable_irq_handlers()
 
     }

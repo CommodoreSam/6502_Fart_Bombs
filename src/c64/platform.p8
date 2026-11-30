@@ -55,7 +55,8 @@ platform {
     str[6] input_uncover = ["u","fire+up","fire+up","b","b","b"]
     str[6] input_new = ["n","fire+rt","fire+rt","x","x","x"]
     str[6] input_help = ["c","c","c","c","c","c"]
-    str[6] input_start = ["a","fire/a","fire/a","fire/a","fire/a","fire/a"]
+    str[6] input_start = ["enter","fire/a","fire/a","fire/a","fire/a","fire/a"]
+    str game_title = "  6502 fart b*mbs!  "
 
     sub cleanup() {
 
@@ -87,7 +88,7 @@ platform {
     }
 
     sub seed() {
-        math.rndseed(peekw($a1)+1,peekw($d012)+1)
+        math.rndseed_rom(peekw($a1)+1,peekw($d012)+1)
     }
 
     sub splash_back() {

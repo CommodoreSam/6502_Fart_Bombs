@@ -95,6 +95,7 @@ platform {
     str[6] input_new = ["n","fire+rt","fire+rt","x","x","x"]
     str[6] input_help = ["c","c","c","c","c","c"]
     str[6] input_start = ["a","fire/a","fire/a","fire/a","fire/a","fire/a"]
+    str game_title = "  6502 fart b*mbs!  "
 
     sub cleanup() {
         ; Restore initial screen size
@@ -160,7 +161,7 @@ platform {
 
     sub seed() {
         io_map()
-        math.rndseed(@($d018)+1, @($d01a)+1)
+        math.rndseed_rom(@($d018)+1, @($d01a)+1)
         io_unmap()
     }
 
