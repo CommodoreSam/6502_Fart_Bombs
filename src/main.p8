@@ -61,7 +61,8 @@ game {
         txt.color(board_fgcolor)
         txt.plot(menu_offset,0)
         txt.rvs_on()
-        txt.print("  6502 fart b*mbs!  ")
+        ;txt.print("  6502 fart b*mbs!  ")
+        txt.print(platform.game_title)
         txt.rvs_off()
     }
 
@@ -443,7 +444,7 @@ game {
 
     sub set_value(ubyte col, ubyte row, ubyte value) {
         ;set a single value in the bomb_array
-        uword temp
+        pointer temp
         temp = bomb_array[row]
         temp[col] = value
         bomb_array[row] = temp
@@ -451,7 +452,7 @@ game {
 
     sub get_value(ubyte col, ubyte row) -> ubyte {
         ;get a single value in the bomb_array
-        uword temp
+        pointer temp
         temp = bomb_array[row]
         return temp[col]
     }
@@ -578,7 +579,7 @@ game {
         ubyte row
         ubyte width
         bool active
-        ^^uword choices
+        ^^pointer choices
     }
 
     ; draw a rotating item selection based on event

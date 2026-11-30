@@ -1,3 +1,13 @@
+# ide files
+.idea/
+# temporary files
+temp/
+# build artifacts
 /build/
 config
 libraries
+input
+# ctags files
+tags
+# p8lib lock file
+p8lib.lock

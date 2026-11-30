@@ -43,11 +43,12 @@ platform {
     bool sound_on
     bool first_time = true
     ;temporary labels for controls
-    str[6] input_direction = ["wasd","up/dn/lt/rt","up/dn/lt/rt","up/dn/ly/ry","up/dn/lt/rt","up/dn/lt/rt"]
-    str[6] input_flag = ["f","fire+dn","fire+dn","a","a","a"]
-    str[6] input_uncover = ["u","fire+up","fire+up","b","b","b"]
-    str[6] input_new = ["n","fire+rt","fire+rt","x","x","x"]
-    str[6] input_help = ["c","fire+lt/c","fire+lt/c","c","c","c"]
+    str[1] input_direction = ["dpad"]
+    str[1] input_flag = ["a"]
+    str[1] input_uncover = ["b"]
+    str[1] input_new = ["s"]
+    str[1] input_help = ["c"]
+    str game_title = "  6502 fart b*mbs!  "
 
     sub cleanup() {
         ; so the exit message looks ok.
@@ -309,7 +310,8 @@ game {
         txt.print(blank)
         txt.plot(menu_offset+menu_offset_add,line_start + 1)
         txt.print(blank)
-        ubyte menu_offset_add = ((platform.screen_width - (strings.length(platform.input_help[platform.active_input]) + 17)) / 2) - menu_offset
+        ; hard-coded to prevent pulling in strings
+        ubyte menu_offset_add = (platform.screen_width - 1 + 17) / 2 - menu_offset
         txt.plot(menu_offset+menu_offset_add,line_start)
         txt.color(board_scorecolor)
         txt.print(" use ")
@@ -319,7 +321,7 @@ game {
         txt.print(" move: ")
         txt.color(board_fgcolor)
         txt.rvs_on()
-        txt.print(platform.input_direction[platform.active_input])
+        txt.print(platform.input_direction[0])
         txt.rvs_off()
         sys.wait(120)
         ; help slide 2
@@ -330,7 +332,7 @@ game {
         txt.print(" uncover: ")
         txt.color(board_fgcolor)
         txt.rvs_on()
-        txt.print(platform.input_uncover[platform.active_input])
+        txt.print(platform.input_uncover[0])
         txt.rvs_off()
         txt.color(board_scorecolor)
         sys.wait(120)
@@ -342,7 +344,7 @@ game {
         txt.print(" flag: ")
         txt.color(board_fgcolor)
         txt.rvs_on()
-        txt.print(platform.input_flag[platform.active_input])
+        txt.print(platform.input_flag[0])
         txt.rvs_off()
         sys.wait(120)
         txt.plot(menu_offset+menu_offset_add,line_start + 1)
@@ -355,7 +357,7 @@ game {
         txt.print(" new game: ")
         txt.color(board_fgcolor)
         txt.rvs_on()
-        txt.print(platform.input_new[platform.active_input])
+        txt.print(platform.input_new[0])
         txt.rvs_off()
         sys.wait(120)
         txt.plot(menu_offset+menu_offset_add,line_start)

@@ -1,0 +1,23 @@
+
+[targets]
+amiga500 = ["src/amiga500"]
+appleii  = ["src/appleii"]
+atari    = ["src/atari"]
+atarist  = ["src/atarist"]
+c128     = ["src/c128"]
+c64      = ["src/c64"]
+coco     = ["src/coco"]
+cx16     = ["src/cx16"]
+dos      = ["src/dos"]
+f256     = ["src/f256"]
+gametank = ["src/gametank"]
+macplus  = ["src/macplus"]
+mega65   = ["src/mega65"]
+pet32    = ["src/pet32"]
+plus4    = ["src/plus4"]
+trs80    = ["src/trs80"]
+trs80m4  = ["src/trs80m4"]
+vic20    = ["src/vic20"]
+
+[dependencies]
+input = "gillham/prog8input"
